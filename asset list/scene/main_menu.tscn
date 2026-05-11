@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://djugb4n6834f1"]
+
+[ext_resource type="Script" uid="uid://bs3ivjodsl6yd" path="res://asset list/scene/main_menu.gd" id="1_0vh4s"]
+[ext_resource type="Texture2D" uid="uid://d3kgxwk2i2n2" path="res://asset list/background/UIbackground.png" id="2_0vh4s"]
+[ext_resource type="Texture2D" uid="uid://c7n8v0evhe24j" path="res://asset list/title/title1.png" id="2_akyeq"]
+[ext_resource type="Texture2D" uid="uid://bak8j2j33mp8a" path="res://asset list/object/button/Play button.png" id="2_v2fcy"]
+[ext_resource type="Texture2D" uid="uid://beosb1df2x8ch" path="res://asset list/title/title.png" id="3_0vh4s"]
+[ext_resource type="Texture2D" uid="uid://c1ewic3jikoa6" path="res://asset list/object/button/Playpress button.png" id="5_akyeq"]
+[ext_resource type="Texture2D" uid="uid://c7ayqbvva3fbu" path="res://asset list/object/button/mutebutton.png" id="6_4lrr2"]
+[ext_resource type="Texture2D" uid="uid://c1dlpv0h44yql" path="res://asset list/object/button/mutebutton (2).png" id="7_eo5ph"]
+[ext_resource type="AudioStream" uid="uid://bo6xgm71wpyrt" path="res://asset list/audio/Sus Cake Parade.mp3" id="8_eo5ph"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_eo5ph"]
+frames = 9
+speed_scale = 3.0
+frame_0/texture = ExtResource("3_0vh4s")
+frame_1/texture = ExtResource("2_akyeq")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("3_0vh4s")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("2_akyeq")
+frame_3/duration = 1.0
+frame_4/texture = ExtResource("3_0vh4s")
+frame_4/duration = 1.0
+frame_5/texture = ExtResource("2_akyeq")
+frame_5/duration = 1.0
+frame_6/texture = ExtResource("3_0vh4s")
+frame_6/duration = 1.0
+frame_7/texture = ExtResource("2_akyeq")
+frame_7/duration = 1.0
+frame_8/texture = ExtResource("3_0vh4s")
+frame_8/duration = 1.0
+
+[node name="Main_menu" type="Control" unique_id=796120476]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0vh4s")
+
+[node name="UIbackground" type="TextureRect" parent="." unique_id=2075745987]
+modulate = Color(0.86596215, 0.7231846, 0.76591516, 1)
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0vh4s")
+
+[node name="title" type="TextureRect" parent="." unique_id=1356208880]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AnimatedTexture_eo5ph")
+
+[node name="Playbtn" type="TextureButton" parent="." unique_id=920946107]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 375.0
+offset_top = 1065.0
+offset_right = -303.0
+offset_bottom = -448.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_v2fcy")
+texture_pressed = ExtResource("5_akyeq")
+stretch_mode = 0
+
+[node name="Mutebtn" type="TextureButton" parent="." unique_id=256117035]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.039
+anchor_top = 0.90300006
+anchor_right = 0.19900002
+anchor_bottom = 0.984
+offset_left = -0.12000275
+offset_top = 0.23986816
+offset_right = 0.07998657
+offset_bottom = -0.2800293
+grow_vertical = 0
+toggle_mode = true
+action_mode = 0
+texture_normal = ExtResource("6_4lrr2")
+texture_pressed = ExtResource("7_eo5ph")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=592604930]
+stream = ExtResource("8_eo5ph")
+volume_db = -30.0
+bus = &"Music"
+parameters/looping = true
+
+[connection signal="pressed" from="Playbtn" to="." method="_on_playbtn_pressed"]
+[connection signal="pressed" from="Mutebtn" to="." method="_on_mutebtn_pressed"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
